@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: 
+  name: backend
+  namespace: lab5-yaml
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: backend
+  template:
+    metadata:
+      labels:
+        app: backend
+    spec:
+      imagePullSecrets:
+        - name: nexus-secret
+      containers:
+        - name: backend
+          image: 192.168.126.99:8082/fhcoffee/backend:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8080
+          env:
+            - name: MONGODB_URI
+              value: "mongodb://admin:admin123@mongo:27017/fhcoffee?authSource=admin"
+            - name: PORT
+              value: "8080"
+            
